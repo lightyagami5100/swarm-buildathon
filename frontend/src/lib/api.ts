@@ -10,8 +10,63 @@ import type {
   SwarmReport,
 } from "@/types/swarm";
 
+// Empty string defaults to same-origin Next.js App Router API routes (/api/*),
+// so Vercel deployments work standalone without requiring a separate backend.
+// Set NEXT_PUBLIC_API_URL (e.g. http://localhost:8000 or Cloud Run URL) to use FastAPI.
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:8000";
+  process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/$/, "") || "";
+
+const REPORT_CACHE_KEY = "swarm-reports-cache-v1";
+const MAX_CACHED_REPORTS = 12;
+
+function readCachedReports(): SwarmReport[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(REPORT_CACHE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as SwarmReport[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function cacheReportLocally(report: SwarmReport): void {
+  if (typeof window === "undefined") return;
+  const existing = readCachedReports().filter((r) => r.report_id !== report.report_id);
+  const next = [report, ...existing].slice(0, MAX_CACHED_REPORTS);
+
+  try {
+    window.localStorage.setItem(REPORT_CACHE_KEY, JSON.stringify(next));
+  } catch {
+    // If screenshots exceed localStorage quota, cache a lightweight copy without base64 images
+    try {
+      const compact = next.map((r) => ({
+        ...r,
+        desktop_screenshot_b64: null,
+        desktop_scroll_screenshot_b64: null,
+        mobile_screenshot_b64: null,
+      }));
+      window.localStorage.setItem(REPORT_CACHE_KEY, JSON.stringify(compact));
+    } catch {
+      // Storage unavailable
+    }
+  }
+}
+
+function toSummary(r: SwarmReport): ReportSummary {
+  return {
+    report_id: r.report_id,
+    target_url: r.target_url,
+    audience_preset: r.audience_preset,
+    capture_mode: r.capture_mode,
+    simulation_mode: r.simulation_mode,
+    conversion_rate: r.conversion_rate,
+    load_time_ms: r.load_time_ms,
+    page_title: r.page_title,
+    created_at: r.created_at,
+  };
+}
 
 export interface StreamHandlers {
   onStatus?: (data: StatusPayload) => void;
@@ -26,7 +81,8 @@ export async function checkBackendHealth(): Promise<{
   gemini_configured: boolean;
 } | null> {
   try {
-    const res = await fetch(`${API_BASE_URL}/health`, { cache: "no-store" });
+    const healthUrl = API_BASE_URL ? `${API_BASE_URL}/health` : "/api/health";
+    const res = await fetch(healthUrl, { cache: "no-store" });
     if (!res.ok) return null;
     const json = (await res.json()) as { status: string; gemini_configured?: string };
     return {
@@ -39,21 +95,49 @@ export async function checkBackendHealth(): Promise<{
 }
 
 export async function fetchReports(): Promise<ReportSummary[]> {
-  const res = await fetch(`${API_BASE_URL}/api/reports`, { cache: "no-store" });
-  if (!res.ok) {
-    throw new Error(`Failed to fetch history (${res.status})`);
+  let remote: ReportSummary[] = [];
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/reports`, { cache: "no-store" });
+    if (res.ok) {
+      remote = (await res.json()) as ReportSummary[];
+    }
+  } catch {
+    // Fall back to local cache
   }
-  return (await res.json()) as ReportSummary[];
+
+  const cached = readCachedReports().map(toSummary);
+  const byId = new Map<string, ReportSummary>();
+  for (const item of [...remote, ...cached]) {
+    if (!byId.has(item.report_id)) {
+      byId.set(item.report_id, item);
+    }
+  }
+
+  return Array.from(byId.values())
+    .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+    .slice(0, 12);
 }
 
 export async function fetchReportById(reportId: string): Promise<SwarmReport> {
-  const res = await fetch(`${API_BASE_URL}/api/reports/${encodeURIComponent(reportId)}`, {
-    cache: "no-store",
-  });
-  if (!res.ok) {
-    throw new Error(res.status === 404 ? "Report not found." : `Failed to load report (${res.status})`);
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/reports/${encodeURIComponent(reportId)}`, {
+      cache: "no-store",
+    });
+    if (res.ok) {
+      const report = (await res.json()) as SwarmReport;
+      cacheReportLocally(report);
+      return report;
+    }
+  } catch {
+    // Fall back to local cache below
   }
-  return (await res.json()) as SwarmReport;
+
+  const cached = readCachedReports().find((r) => r.report_id === reportId);
+  if (cached) {
+    return cached;
+  }
+
+  throw new Error("Report not found.");
 }
 
 function dispatchSseBlock(block: string, handlers: StreamHandlers): void {
@@ -85,9 +169,12 @@ function dispatchSseBlock(block: string, handlers: StreamHandlers): void {
     case "persona_result":
       handlers.onPersonaResult?.(parsed as PersonaTrace);
       break;
-    case "report_complete":
-      handlers.onReportComplete?.(parsed as SwarmReport);
+    case "report_complete": {
+      const report = parsed as SwarmReport;
+      cacheReportLocally(report);
+      handlers.onReportComplete?.(report);
       break;
+    }
     case "error":
       handlers.onError?.(parsed as StreamErrorPayload);
       break;
@@ -155,5 +242,3 @@ export async function askPersonaInterview(
   }
   return (await res.json()) as InterviewResponse;
 }
-
-
