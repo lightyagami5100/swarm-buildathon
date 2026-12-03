@@ -1,0 +1,288 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   Apple Studio Pastel Bento ("iPhone Duo") + iOS 26 Optical Liquid Glass
+   ============================================================================ */
+
+/* 1. STUDIO BENTO (Default — Airy Pearl Canvas + Frosted White + Pastel Cards) */
+:root,
+html[data-theme="studio"] {
+  color-scheme: light;
+  --bg-canvas: 238 240 247;      /* #EEF0F7 */
+  --bg-surface: 255 255 255;     /* #FFFFFF */
+  --bg-elevated: 242 243 248;    /* #F2F3F8 */
+  --label-primary: 21 23 32;     /* #151720 */
+  --label-secondary: 94 100 118;
+  --label-tertiary: 140 146 164;
+  --separator: rgba(21, 23, 32, 0.08);
+
+  --tint-primary: 0 122 255;     /* #007AFF */
+  --tint-secondary: 139 111 214; /* Soft Lavender */
+  --tint-green: 36 161 108;
+  --tint-red: 229 57 69;
+  --tint-orange: 217 119 54;
+  --tint-indigo: 109 90 205;
+
+  --pill-active-bg: #161822;
+  --pill-active-text: #ffffff;
+
+  --body-bg-image: radial-gradient(circle at 12% 8%, rgba(235, 228, 250, 0.72) 0%, transparent 45%),
+    radial-gradient(circle at 88% 12%, rgba(252, 213, 180, 0.45) 0%, transparent 42%),
+    radial-gradient(circle at 74% 88%, rgba(159, 228, 200, 0.4) 0%, transparent 48%);
+  --orb-1: rgba(203, 184, 243, 0.35);
+  --orb-2: rgba(252, 213, 180, 0.28);
+  --orb-3: rgba(159, 228, 200, 0.28);
+
+  --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.74) 100%);
+  --glass-nav-bg: rgba(246, 247, 252, 0.78);
+  --glass-inset-bg: rgba(242, 243, 248, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.96);
+  --glass-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 1), 0 18px 44px -14px rgba(20, 23, 38, 0.08);
+  --glass-shadow-strong: inset 0 1.5px 1px rgba(255, 255, 255, 1), 0 24px 60px -14px rgba(20, 23, 38, 0.14);
+  --cta-gradient: linear-gradient(135deg, #161822 0%, #2a2f45 100%);
+
+  /* Pastel Bento Card Tokens (Reference Image 2) */
+  --bento-lavender-bg: #ebe4fa;
+  --bento-lavender-ribbon: #cbb8f3;
+  --bento-lavender-ink: #191626;
+  --bento-peach-bg: #fcd5b4;
+  --bento-peach-ribbon: #e69d6c;
+  --bento-peach-ink: #241710;
+  --bento-mint-bg: #9fe4c8;
+  --bento-mint-ribbon: #66c49f;
+  --bento-mint-ink: #0f241c;
+  --bento-butter-bg: #fce998;
+  --bento-butter-ribbon: #dfc256;
+  --bento-butter-ink: #241f0c;
+  --bento-border: rgba(255, 255, 255, 0.75);
+}
+
+/* 2. iOS 26 OPTICAL LIQUID GLASS (Reference Image 1 — Clear Refractive Lenses) */
+html[data-theme="ios"] {
+  color-scheme: dark;
+  --bg-canvas: 7 58 132;
+  --bg-surface: 22 68 136;
+  --bg-elevated: 255 255 255;
+  --label-primary: 255 255 255;
+  --label-secondary: 226 238 255;
+  --label-tertiary: 182 206 242;
+  --separator: rgba(255, 255, 255, 0.24);
+
+  --tint-primary: 10 132 255;    /* #0A84FF */
+  --tint-secondary: 125 211 252;
+  --tint-green: 48 209 88;       /* #30D158 */
+  --tint-red: 255 69 58;         /* #FF453A */
+  --tint-orange: 255 179 64;
+  --tint-indigo: 142 138 255;
+
+  --pill-active-bg: #ffffff;
+  --pill-active-text: #0b1c38;
+
+  --body-bg-image: linear-gradient(165deg, #043882 0%, #0a5dc2 34%, #1e6fb8 62%, #5b528a 84%, #8c6d53 100%);
+  --orb-1: rgba(10, 132, 255, 0.42);
+  --orb-2: rgba(251, 191, 36, 0.24);
+  --orb-3: rgba(168, 85, 247, 0.26);
+
+  --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.11) 52%, rgba(255, 255, 255, 0.17) 100%);
+  --glass-nav-bg: rgba(8, 52, 118, 0.44);
+  --glass-inset-bg: rgba(255, 255, 255, 0.14);
+  --glass-border: rgba(255, 255, 255, 0.46);
+  --glass-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.65), inset 0 -1px 1px rgba(255, 255, 255, 0.22), inset 1px 0 1px rgba(255, 255, 255, 0.24), 0 18px 42px -10px rgba(2, 16, 48, 0.34);
+  --glass-shadow-strong: inset 0 1.5px 1px rgba(255, 255, 255, 0.72), 0 24px 60px -12px rgba(2, 12, 40, 0.45);
+  --cta-gradient: linear-gradient(135deg, #0a84ff 0%, #38bdf8 100%);
+
+  /* Refractive Tinted Glass Bento Lenses */
+  --bento-lavender-bg: rgba(196, 176, 255, 0.28);
+  --bento-lavender-ribbon: rgba(255, 255, 255, 0.24);
+  --bento-lavender-ink: #ffffff;
+  --bento-peach-bg: rgba(255, 186, 138, 0.28);
+  --bento-peach-ribbon: rgba(255, 255, 255, 0.24);
+  --bento-peach-ink: #ffffff;
+  --bento-mint-bg: rgba(110, 238, 188, 0.26);
+  --bento-mint-ribbon: rgba(255, 255, 255, 0.24);
+  --bento-mint-ink: #ffffff;
+  --bento-butter-bg: rgba(255, 230, 138, 0.26);
+  --bento-butter-ribbon: rgba(255, 255, 255, 0.24);
+  --bento-butter-ink: #ffffff;
+  --bento-border: rgba(255, 255, 255, 0.46);
+}
+
+/* 3. MIDNIGHT PRISM — Deep Smoked Obsidian Liquid Glass */
+html[data-theme="midnight"] {
+  color-scheme: dark;
+  --bg-canvas: 9 13 22;
+  --bg-surface: 19 26 42;
+  --bg-elevated: 32 42 66;
+  --label-primary: 248 250 255;
+  --label-secondary: 186 198 224;
+  --label-tertiary: 128 144 176;
+  --separator: rgba(255, 255, 255, 0.14);
+
+  --tint-primary: 56 189 248;
+  --tint-secondary: 244 114 182;
+  --tint-green: 52 211 153;
+  --tint-red: 251 113 133;
+  --tint-orange: 251 191 36;
+  --tint-indigo: 129 140 248;
+
+  --pill-active-bg: #38bdf8;
+  --pill-active-text: #07111f;
+
+  --body-bg-image: radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(244, 114, 182, 0.14) 0%, transparent 42%);
+  --orb-1: rgba(56, 189, 248, 0.22);
+  --orb-2: rgba(244, 114, 182, 0.18);
+  --orb-3: rgba(52, 211, 153, 0.15);
+
+  --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(18, 25, 42, 0.62) 55%, rgba(56, 189, 248, 0.08) 100%);
+  --glass-nav-bg: rgba(11, 16, 28, 0.68);
+  --glass-inset-bg: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 18px 44px -12px rgba(0, 0, 0, 0.68);
+  --glass-shadow-strong: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 24px 64px -12px rgba(0, 0, 0, 0.8);
+  --cta-gradient: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+
+  --bento-lavender-bg: rgba(167, 139, 250, 0.2);
+  --bento-lavender-ribbon: rgba(196, 181, 253, 0.28);
+  --bento-lavender-ink: #f5f3ff;
+  --bento-peach-bg: rgba(251, 146, 60, 0.2);
+  --bento-peach-ribbon: rgba(253, 186, 116, 0.28);
+  --bento-peach-ink: #fff7ed;
+  --bento-mint-bg: rgba(52, 211, 153, 0.19);
+  --bento-mint-ribbon: rgba(110, 231, 183, 0.26);
+  --bento-mint-ink: #ecfdf5;
+  --bento-butter-bg: rgba(250, 204, 21, 0.18);
+  --bento-butter-ribbon: rgba(253, 224, 71, 0.26);
+  --bento-butter-ink: #fefce8;
+  --bento-border: rgba(255, 255, 255, 0.2);
+}
+
+body {
+  background-color: rgb(var(--bg-canvas));
+  background-image: var(--body-bg-image);
+  background-attachment: fixed;
+  color: rgb(var(--label-primary));
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow-x: hidden;
+}
+
+/* Optical Liquid Glass Material Primitives */
+.liquid-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+}
+
+.liquid-glass-nav {
+  background: var(--glass-nav-bg);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.14), 0 8px 32px -12px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(30px) saturate(200%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
+}
+
+.liquid-inset {
+  background: var(--glass-inset-bg);
+  border: 1px solid var(--separator);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+.liquid-cta {
+  background: var(--cta-gradient);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 10px 26px -8px rgba(var(--tint-primary), 0.45);
+}
+
+.liquid-cta:hover {
+  filter: brightness(1.07);
+  transform: translateY(-0.5px);
+}
+
+.apple-active-pill {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.18);
+}
+
+/* Studio Pastel / Refractive Bento Cards */
+.bento-card {
+  border: 1px solid var(--bento-border);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.52), 0 14px 32px -12px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+}
+
+.bento-lavender {
+  background: var(--bento-lavender-bg);
+  color: var(--bento-lavender-ink);
+  --bento-ribbon: var(--bento-lavender-ribbon);
+}
+
+.bento-peach {
+  background: var(--bento-peach-bg);
+  color: var(--bento-peach-ink);
+  --bento-ribbon: var(--bento-peach-ribbon);
+}
+
+.bento-mint {
+  background: var(--bento-mint-bg);
+  color: var(--bento-mint-ink);
+  --bento-ribbon: var(--bento-mint-ribbon);
+}
+
+.bento-butter {
+  background: var(--bento-butter-bg);
+  color: var(--bento-butter-ink);
+  --bento-ribbon: var(--bento-butter-ribbon);
+}
+
+/* Ambient Refraction Mesh behind Glass */
+.ambient-orb-1 {
+  background: radial-gradient(circle, var(--orb-1) 0%, transparent 68%);
+}
+.ambient-orb-2 {
+  background: radial-gradient(circle, var(--orb-2) 0%, transparent 68%);
+}
+.ambient-orb-3 {
+  background: radial-gradient(circle, var(--orb-3) 0%, transparent 68%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  html,
+  html[data-theme],
+  body {
+    color-scheme: light !important;
+    --bg-canvas: 255 255 255 !important;
+    --bg-surface: 255 255 255 !important;
+    --bg-elevated: 245 245 247 !important;
+    --label-primary: 20 24 34 !important;
+    --label-secondary: 82 93 114 !important;
+    --label-tertiary: 126 138 160 !important;
+    --glass-bg: #ffffff !important;
+    --glass-shadow: none !important;
+    --glass-border: rgba(20, 30, 56, 0.16) !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #141822 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  article,
+  section {
+    break-inside: avoid;
+  }
+}
